@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-laboratorio-3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow: gestor académico web + Electron con MongoDB Atlas",
+  "workspaces": ["api", "web"],
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,blue \"npm run dev -w @taskflow/api\" \"npm run dev -w @taskflow/web\"",
+    "build": "npm run build -w @taskflow/web",
+    "start": "npm run start -w @taskflow/api",
+    "test": "node --test api/test/*.test.js",
+    "desktop:install": "npm --prefix desktop install",
+    "desktop:dev": "npm --prefix desktop run dev",
+    "desktop:package": "npm run build && node scripts/prepare-desktop.mjs && npm --prefix desktop run package:win",
+    "desktop:folder": "npm run build && node scripts/prepare-desktop.mjs && npm --prefix desktop run package:dir"
+  },
+  "devDependencies": { "concurrently": "^9.2.0" }
+}

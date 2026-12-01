@@ -1,0 +1,47 @@
+{
+  "name": "taskflow-escritorio",
+  "productName": "TaskFlow",
+  "version": "1.0.0",
+  "description": "TaskFlow - Aplicación de escritorio para actividades académicas",
+  "author": "Proyecto académico - Laboratorio 3",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "package:win": "electron-builder --win nsis --x64",
+    "package:dir": "electron-builder --dir --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "edu.lab3.taskflow",
+    "productName": "TaskFlow",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/taskflow.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "TaskFlow"
+    }
+  },
+  "dependencies": {
+    "taskflow-laboratorio-3": "file:.."
+  }
+}
